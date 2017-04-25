@@ -1,13 +1,15 @@
+# Description of architecture:
 
-For API: LoopBack, Feathers.js, Sails.js API, 
+Overall system picture:
+https://docs.google.com/drawings/d/1KkxLZduNFX8cpsLWnsupiWI7yCpUCA-pjl7P0F_3sjw/edit?usp=sharing
 
-Description of architecture:
+The client side will be organized into modules. These gain access to the DOM/Server via the Sandbox that lets me define which parts of DOM or Server each module has access to. The modules communicate via an observer messaging pattern. The client communicates with the server via websockets. 
+
+For the server side it's using an MVC architecture where the controllers are the Routes (For hooks, API callbacks etc) and websockets (for communicating with the client). 
+
+## Seminar tasks and sub components
 
 https://docs.google.com/drawings/d/1eUBoEB8hsUOHA6Z7OMb47CNt0RvBPHe4_8J4QjSfI94/edit
-
-For front end components I will use this pattern:
-
-https://addyosmani.com/largescalejavascript/assets/img/chart1a.gif
 
 I largely decided on this because I wanted to start organizing all the various front-end components I've designed into modules. I also felt that quite a few of the steps in this project would be stuff that I can re use in other projects. I will implement the full pattern described in: https://addyosmani.com/largescalejavascript/
 
@@ -23,13 +25,13 @@ https://facebook.github.io/react - seems to be more about manipulating UI rather
 
 Angular.js - more about tempting and dynamic views for user interaction. 
 
-http://emberjs.com/ - dynamic HBS templates seem handy, easy to fetch JSON with a route and have it automatically update the template. Seems more multi-page oriented than SPA however components might remedy that. The key concept of mapping a SPA app location to URL like a normal app doesn't seem highly relevant for this project as it's not likely to have a lot of pages. 
+http://emberjs.com/ - dynamic HBS templates seem handy, easy to fetch JSON with a route and have it automatically update the template. Seems more multi-page oriented than SPA however components might remedy that. The key concept of ember routing doesn't seem highly relevant for this project as it's not likely to have a lot of pages. 
 
 Spine - copfescript, query dependency
 
 Hapi.js - their tutorial contained nothing about events. 
 
-Sails.js - Db agnostic, web socket integration, mvc architecture which all seems quite appealing. 
+Sails.js - Db agnostic, web socket integration, mvc architecture which all seems quite appealing. The officially recommended course is paid however.. https://courses.platzi.com/courses/develop-apps-sails-js/
 
 https://flightjs.github.io/  - looks complicated but it’s event driven and backed by twitter.. so.
 
@@ -41,37 +43,14 @@ Bootstrap - CSS framework with optional JS for basic UI functions which I'm fami
 
 In the end I decided to do startup tutorials for React, Sails, Flight and Ember based on their descriptions and potential fit with my project, but also since these are big popular names and therefore likely to be up to date. 
 
-I found Ember to be quite easy to use and documentation good. But the concept of Ember makes it less of a natural fit for this project.
+I found Ember to be quite easy to use and documentation good. But the concept of Ember makes it less of a natural fit for this project as I envision more of a SPA than a multi multi page site. 
 
 With React I found the basics concepts very difficult to grasp. I had difficulties understanding the get started tutorial even, and I wrote it off based on my time budget with this project.
 
 Looking at Flight I didn't find sufficiently in-depth getting started documentation. 
 
-
 For UI/CSS I simply chose Bootstrap. I know how to use it, it gives me cross browser and ready to use components. I picked a theme which suited the type of UI i needed. There might be others, but I'm not a designer nor do I want to be. It's (probably) the most well known and popular CSS framework. 
-
-For persistance I definitely want a document DB since I'm going to be working with API JSON responses etc. Not having to fit that into tables etc will save me a lot of time and help me work in a more agile way. 
-
-
-
-
-Google Visualization API for charts, everhthing on remote hosts?
-
-
-Persistance:
-MongoDB
-Redis
-
-SQL
-Postgre
-SQLite
-- MySQL feels overkill. I don’t want to involve the PHP my admin mess
-
-
-Ember
-+Good structure and easy to use the models, can easily imagine how one route would be the database, one the github api. 
-+ “In many applications, models are loaded via an HTTP JSON API, although Ember is agnostic to the backend that you choose.”
- - URL focus, i envision this as more of a SPA, are URLs really necessary? 
+- For charts I'll either use the chart components bundled with the theme or google visualization API. 
 
 
 Sails
@@ -104,6 +83,10 @@ Answer the following questions:
 	>
 > Socket.io, Meteor, Hapi.js, Sails.js
 
+For persistance I wanted a document DB since I'm going to be working with API JSON responses etc. Not having to fit that into tables etc will save me a lot of time and help me work in a more agile way, so SQL is ruled out.
+- I'm not going to allocate time to learning a new DB so mongoDB is really the only real choice here. 
+- I could use mongoDB's own cloud or mLab. I chose mLab because I already have accounts and scrips for that I can just drop in. 
+
 
 
 Server:
@@ -131,13 +114,9 @@ Create an artifact describing the architecture of the server-side of the examina
 * Describe (data flow diagram?) how the data is processed.
 * If there is a need for persistent data on the server-side it should be described.
 
-
-
 Client sends: Preferences from LS, own details. 
 Server to client: 
 Should i compare the difference between whats in localStorage and on the server? 
-
-
 
 Serverless
 https://firebase.google.com/
@@ -145,8 +124,6 @@ https://parseplatform.github.io/
 
 https://aws.amazon.com/cognito/
 https://auth0.com/
-
-By the way, here’s your case # : 1375566631. That serves as a proof that we spoke today regarding this concern.
 
 
 Seminar 3
@@ -176,4 +153,7 @@ Implement a Service Worker.
 
 
 	
+For front end components I will use this pattern:
+
+https://addyosmani.com/largescalejavascript/assets/img/chart1a.gif
 
