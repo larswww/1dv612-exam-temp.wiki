@@ -1,85 +1,58 @@
-1dv612 - Seminar  Tasks
-
-Seminar 1
 
 For API: LoopBack, Feathers.js, Sails.js API, 
 
-Task 1
-Answer the following questions:
-* What is a web application?
-    * Networked applications that are platform independent 
-* What does web application architecture mean?
-    * What does a web application architecture include?
-
-Software architecture designed for use with websites and web applications. Includes what other software architectures does but with addition of interoperability between apps over the internet. (HTTP, WS etc)
-￼
-
-globally linked, decentralized, and uniform intermediary processing of application state via self-describing messages.
-
-* How have architectures for web applications developed over time?
-
-Previously it was difficult to do event driven WOA as it would’ve required long polling or similar, but with Ajax and WebSockets that’s a change. 
-
-
-* What architectural (anti) design patterns are there for web applications?
-
-Big Ball of Mud, Throwaway code, piecemeal growth, keep it working, shearing layers, sweeping it under the rug, reconstruction
-
-    * Which is considered the most common architectural design pattern?
-        * The layered architecture pattern. (Often presentation, business, persistence and database) (So persistence is fx SQL/noSQL and db = MySql or Mongo etc?)
-    * What does big ball of mud (BBoM) mean?
-        * When you just start coding without and architecture in mind, perhaps simply separating your code into modules, but no thought in terms of how they connect, their roles or responsibilities between them. You write “temporary” code to test out concepts, that you fully intend to rewrite cleanly later, which often ends up persisting and sometimes make it out to relelase. 
-Task 2
-Create an artifact describing the architecture of the examination application. The following requirements must be met.
-* The documentation for your web application must be stored on the GitHub wiki associated with your private examination repository.
-* The documentation must contain a picture describing the overall system.
-* The type of communication between subsystems must be documented.
-* The behavior, interaction between subsystems and users must be documented.
-
-
-https://addyosmani.com/largescalejavascript/
-
-￼
+Description of architecture:
 
 https://docs.google.com/drawings/d/1eUBoEB8hsUOHA6Z7OMb47CNt0RvBPHe4_8J4QjSfI94/edit
 
-Three Layer Architecture
-- Presentation layer
-- Application or business layer
-- Data access layer
+For front end components I will use this pattern:
 
-> Separation of concerns. Maintainability. Testability with unit tests. I guess because it’s easier to see which part of the system is failing? And you can isolate them? Break the program into sections.
+https://addyosmani.com/largescalejavascript/assets/img/chart1a.gif
 
+I largely decided on this because I wanted to start organizing all the various front-end components I've designed into modules. I also felt that quite a few of the steps in this project would be stuff that I can re use in other projects. I will implement the full pattern described in: https://addyosmani.com/largescalejavascript/
 
-Creational patterns = object creation. Encapsulating related concepts into objects. Abstract factory, builder, factory, prototype, singleton. 
-Structural patterns = ease the design by identifying a simple way to realize relationships between entities. 
-Behavioral pattern = Observer, communication between objects.
+The observer/messaging pattern described within will definitely be needed to handle incoming github data and user actions like subscribing etc. 
 
-PAC Presentation Abstract Control, like MVC but combines view and control into Presentation.
+Client-side Frameworks Considered: 
 
-http://tcorral.github.io/Design-Patterns-in-Javascript/
+Jquery - Feels like a massive library that I'll mostly end up using for  DOM selection & updating. Easy, but probably overkill.
 
-http://loredanacirstea.github.io/es6-design-patterns/
+BackboneJS: http://backbonejs.org/#examples - event focused, provides structure for organizing and updating different event modules, REST support (did REST matter for git API?) - designed to take data from an API. 
 
+https://facebook.github.io/react - seems to be more about manipulating UI rather than handling events. The app is more about the user monitoring updates, i.e. dashboard-style which suggest some natural fit with the project. Having attemtped the initial tutorial and documentation, it seems like learning curve may be a major risk here.
 
-Layered Architecture
-- Good starting point when you’re not sure.
-- Data simply passing through the layers without any processing. Architecture sinkhole pattern.80/20 - 20 can pass through
-- 
-
-
-Client: 
-Jquery - too much DOM selection, updating etc.
-http://backbonejs.org/#examples - event focused, provides structure for organizing and updating different event modules, REST support (did REST matter for git API?) - designed to take data from an API. 
-https://facebook.github.io/react - seems to be more about manipulating UI rather than handling events. The app is more about the user monitoring updates, i.e. dashboard-style. 
 Angular.js - more about tempting and dynamic views for user interaction. 
-http://emberjs.com/ - dynamic HBS templates seem handy, easy to fetch JSON with a route and have it automatically update the template. Seems more multi-page oriented than SPA however components might remedy that. 
+
+http://emberjs.com/ - dynamic HBS templates seem handy, easy to fetch JSON with a route and have it automatically update the template. Seems more multi-page oriented than SPA however components might remedy that. The key concept of mapping a SPA app location to URL like a normal app doesn't seem highly relevant for this project as it's not likely to have a lot of pages. 
+
 Spine - copfescript, query dependency
+
 Hapi.js - their tutorial contained nothing about events. 
-Sails.js - Db agnostic, web socket integration, mvc architecture and 
+
+Sails.js - Db agnostic, web socket integration, mvc architecture which all seems quite appealing. 
+
 https://flightjs.github.io/  - looks complicated but it’s event driven and backed by twitter.. so.
+
 Meteor.js - the full-stack-ness seems overkill. 
+
 http://scaleapp.org/ - latest commit was in June 2015… Can’t be the future if it hasn’t been maintained in 1.5 yrs.
+
+Bootstrap - CSS framework with optional JS for basic UI functions which I'm familiar with previously. 
+
+In the end I decided to do startup tutorials for React, Sails, Flight and Ember based on their descriptions and potential fit with my project, but also since these are big popular names and therefore likely to be up to date. 
+
+I found Ember to be quite easy to use and documentation good. But the concept of Ember makes it less of a natural fit for this project.
+
+With React I found the basics concepts very difficult to grasp. I had difficulties understanding the get started tutorial even, and I wrote it off based on my time budget with this project.
+
+Looking at Flight I didn't find sufficiently in-depth getting started documentation. 
+
+
+For UI/CSS I simply chose Bootstrap. I know how to use it, it gives me cross browser and ready to use components. I picked a theme which suited the type of UI i needed. There might be others, but I'm not a designer nor do I want to be. It's (probably) the most well known and popular CSS framework. 
+
+For persistance I definitely want a document DB since I'm going to be working with API JSON responses etc. Not having to fit that into tables etc will save me a lot of time and help me work in a more agile way. 
+
+
 
 
 Google Visualization API for charts, everhthing on remote hosts?
