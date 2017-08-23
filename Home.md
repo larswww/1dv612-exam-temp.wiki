@@ -1,4 +1,4 @@
-# Description of architecture:
+### Description of architecture: Seminar 1
 
 Overall system picture:
 https://docs.google.com/drawings/d/1KkxLZduNFX8cpsLWnsupiWI7yCpUCA-pjl7P0F_3sjw/edit?usp=sharing
@@ -16,7 +16,7 @@ For the server side it's using an MVC architecture where the controllers are the
 ## Seminar tasks and sub components
 
 
-### Seminar 1
+### Client-Side: Seminar 2
 https://docs.google.com/drawings/d/1eUBoEB8hsUOHA6Z7OMb47CNt0RvBPHe4_8J4QjSfI94/edit
 
 I largely decided on the front-end pattern on the basis that I wanted to start organizing all the various front-end components I've designed into modules. I felt that quite a few of the steps in this project would be stuff that I can re use in other projects. I will implement the full pattern described in: https://addyosmani.com/largescalejavascript/
@@ -62,7 +62,7 @@ For UI/CSS I simply chose Bootstrap. I know how to use it, it gives me cross bro
 
 
 
-### Seminar 2
+### Server-Side: Seminar 3
 
 https://docs.google.com/drawings/d/1DRjY_Uolx4IQJnvP4KBksLeyQHiyjv3-7jNbPKSCEnM/edit
 
