@@ -6,7 +6,7 @@ https://docs.google.com/drawings/d/1KkxLZduNFX8cpsLWnsupiWI7yCpUCA-pjl7P0F_3sjw/
 The client side will be organized into modules. These gain access to the DOM/Server via the Sandbox that lets me define which parts of DOM or Server each module has access to. The modules communicate via an observer messaging pattern. The client communicates with the server via websockets. 
 * an authorized client clicks subscribe and the desired org to subscribe to is sent to the server via websockets which then handles setting up the subscription.
 * the service worker module will handle the notifications.
-* I'm using an implementation of this pattern: https://addyosmani.com/largescalejavascript/assets/img/chart1a.gif
+* I'm using an implementation of this pattern: https://addyosmani.com/largescalejavascript/assets/img/chart1a.gif using the guide here: https://code.tutsplus.com/tutorials/writing-modular-javascript--net-14746
 
 
 For the server side it's using an MVC architecture where the controllers are the Routes (For hooks, API callbacks etc) and websockets (for communicating with the client). 
