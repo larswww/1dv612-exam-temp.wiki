@@ -1,5 +1,5 @@
 # Short System Design Report
-
+![](https://github.com/larswww/1dv612-exam-temp/blob/master/wikiPics/1.png)
 https://docs.google.com/a/student.lnu.se/drawings/d/1ia4Hkr5CytfpgMFl9vulkGhsk0tq3OzIQHhlSxIUCXo/edit?usp=sharing
 
 Core functionality: Notifications
