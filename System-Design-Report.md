@@ -58,6 +58,8 @@ Use auth0 to handle the github authentication to make the implementation easier 
 * This design idea was based on a lack of understanding of the concepts/differences between authentication and authorization as well as the oauth protocol. Also, auth0's documentation doesn't immediately make it clear that the tokens you get from auth0 can't really be immediately used towards providers API's. I attempted implementation of auth0 which involved client and server side code, got the auth working and had my login against github done, but setting hooks and making api calls with the token all got rejected. There was a whole other custom process required to make that work, which i did. Then came the problem of keeping the user logged in and authorized with web sockets and suddenly it got extremely complicated to involve auth0, because using all these things with an external service did not seem well documented. Asking myself what the point was, i guess the only real reason i had was to "use more cloud services to make the app less monolithic" - but actually, this just adds a cloud service dependency.. why oh why not just use only github and github directly?? Since i'll be using github anyway?
 
 # Project Reboot / Design Alternative 2
+
+![](https://github.com/larswww/1dv612-exam-temp/blob/master/wikiPics/2.png)
 https://docs.google.com/drawings/d/1q0sM9Bo-oRsIg2bx_COg2LaQZqj9Yy6iQ8svVHAhAEs/edit?usp=sharing
 
 I never finished this assignment and am coming back to it 12 months later. Fortunately I have gotten slightly wiser in the past 12 months and can tell my first design is the reason I never finished it. 
